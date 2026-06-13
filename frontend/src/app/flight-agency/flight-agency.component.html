@@ -1,8 +1,13 @@
 <div class="container" style="max-width: 600px;">
   <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem;">
     <h2>Agencia de Vuelos</h2>
-    <button (click)="logout()" style="width: auto; padding: 0.5rem 1rem; margin: 0; background: var(--error);">Salir</button>
+    <button
+      (click)="logout()"
+      style="width: auto; padding: 0.5rem 1rem; margin: 0; background: var(--error);">
+      Salir
+    </button>
   </div>
+
   <p class="subtitle">Reserva tu próximo destino</p>
 
   <div *ngIf="successMessage" class="success-message">
@@ -14,33 +19,110 @@
   </div>
 
   <form (ngSubmit)="bookFlight()">
+
     <div class="form-group">
-      <input type="text" id="origin" name="origin" [(ngModel)]="flight.origin" required placeholder=" ">
+      <input
+        type="text"
+        id="origin"
+        name="origin"
+        [(ngModel)]="flight.origin"
+        required
+        placeholder=" ">
       <label for="origin">Origen</label>
     </div>
 
     <div class="form-group">
-      <input type="text" id="destination" name="destination" [(ngModel)]="flight.destination" required placeholder=" ">
+      <input
+        type="text"
+        id="destination"
+        name="destination"
+        [(ngModel)]="flight.destination"
+        required
+        placeholder=" ">
       <label for="destination">Destino</label>
     </div>
 
     <div style="display: flex; gap: 1rem;">
+
       <div class="form-group" style="flex: 1;">
-        <input type="date" id="departure" name="departure_date" [(ngModel)]="flight.departure_date" required placeholder=" ">
+        <input
+          type="date"
+          id="departure"
+          name="departure_date"
+          [(ngModel)]="flight.departure_date"
+          required
+          placeholder=" ">
         <label for="departure">Fecha de Ida</label>
       </div>
 
       <div class="form-group" style="flex: 1;">
-        <input type="date" id="return" name="return_date" [(ngModel)]="flight.return_date" required placeholder=" ">
+        <input
+          type="date"
+          id="return"
+          name="return_date"
+          [(ngModel)]="flight.return_date"
+          required
+          placeholder=" ">
         <label for="return">Fecha de Vuelta</label>
       </div>
+
     </div>
 
     <div class="form-group">
-      <input type="number" id="passengers" name="passengers" [(ngModel)]="flight.passengers" required min="1" placeholder=" ">
+      <input
+        type="number"
+        id="passengers"
+        name="passengers"
+        [(ngModel)]="flight.passengers"
+        required
+        min="1"
+        placeholder=" ">
       <label for="passengers">Pasajeros</label>
     </div>
 
-    <button type="submit">Reservar Vuelo</button>
+    <button type="submit">
+      Reservar Vuelo
+    </button>
+
   </form>
+
+  <hr style="margin: 2rem 0;">
+
+  <h3>Mis Reservas</h3>
+
+  <div *ngIf="reservas.length === 0">
+    No tienes reservas registradas.
+  </div>
+
+  <div
+    *ngFor="let reserva of reservas"
+    style="border: 1px solid #ccc; padding: 1rem; margin-bottom: 1rem; border-radius: 8px;">
+
+    <p>
+      <strong>Origen:</strong>
+      {{ reserva.origin }}
+    </p>
+
+    <p>
+      <strong>Destino:</strong>
+      {{ reserva.destination }}
+    </p>
+
+    <p>
+      <strong>Fecha Ida:</strong>
+      {{ reserva.departure_date | date:'yyyy-MM-dd' }}
+    </p>
+
+    <p>
+      <strong>Fecha Vuelta:</strong>
+      {{ reserva.return_date | date:'yyyy-MM-dd' }}
+    </p>
+
+    <p>
+      <strong>Pasajeros:</strong>
+      {{ reserva.passengers }}
+    </p>
+
+  </div>
+
 </div>
