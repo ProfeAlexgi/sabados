@@ -32,4 +32,20 @@ router.post('/', authenticateToken, async (req, res) => {
     }
 });
 
+router.get('/', authenticateToken, async (req, res) => {
+    try {
+        const [reservas] = await db.execute(
+            'SELECT * FROM flight_forms WHERE user_id = ?',
+            [req.user.id]
+        );
+
+        res.json(reservas);
+
+    } catch (error) {
+        res.status(500).json({
+            error: 'Database error',
+            details: error.message
+        });
+    }
+});
 module.exports = router;
